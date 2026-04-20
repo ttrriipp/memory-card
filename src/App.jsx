@@ -1,10 +1,11 @@
-import { useState } from 'react'
+// import { useState } from 'react'
+import Header from './components/Header.jsx'
 
 function App() {
 
     return (
         <>
-            <h1>hello, world!</h1>
+            <Header />
         </>
     )
 }
