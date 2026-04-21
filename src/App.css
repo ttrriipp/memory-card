@@ -1,10 +1,40 @@
+.card-container {
+    display: grid;
+    
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    
+    gap: 20px;
+    padding: 20px;
+    
+    max-width: 1400px;
+    margin: 0 auto; 
+}
+
 .pokemon-card {
-    width: 320px;
-    padding: 15px;
+    width: 100%; 
+    padding: 10px;
     box-sizing: border-box;
     
-    border-radius: 25px;
+    border-radius: 15px;       
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
     
-    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.pokemon-card img {
+    width: 100%;
+
+    aspect-ratio: 1 / 1; 
+    object-fit: cover;
+    
+    border-radius: 10px; 
+}
+
+.pokemon-card h2 {
+    font-family: 'Yellowtail', cursive;
+    font-size: 24px;
+    margin: 10px 0 5px 0;
+    font-weight: 400;
 }
