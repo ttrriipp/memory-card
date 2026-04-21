@@ -2,12 +2,24 @@ import Header from './components/Header.jsx'
 import CardSet from './components/CardSet.jsx'
 import './App.css';
 import { useState, useEffect } from 'react';
+import { generateUniqueNumbers, shuffleArray } from './helpers.js';
 
 function App() {
     const [pokemonList, setPokemonList] = useState([]);
+    const [clickedList, setClickedList] = useState([]);
+    const [currentScore, setCurrentScore] = useState(0);
+    const [bestScore, setBestScore] = useState(0);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const randomPokemonIds = generateUniqueNumbers(12, 1, 69);
+
+    function increaseScore() {
+        setCurrentScore(currentScore + 1);
+    }
+    const handleClick = () => {
+        increaseScore();
+        setPokemonList(shuffleArray(pokemonList));
+    }
 
     useEffect(() => {
         let ignore = false;
@@ -40,20 +52,12 @@ function App() {
 
     return (
         <>
-            <Header />
+            <Header score={{ current: currentScore, best: bestScore }} />
             {loading && <p>Loading...</p>}
             {error && <p>Error: {error}</p>}
-            {!loading && <CardSet pokemonList={pokemonList} />}
+            {!loading && <CardSet pokemonList={pokemonList} handleClick={handleClick} />}
         </>
     )
 }
 
 export default App
-const generateUniqueNumbers = (count, min, max) => {
-    const uniqueNums = new Set();
-    while (uniqueNums.size < count) {
-        const randomNum = Math.floor(Math.random() * (max - min + 1)) + min;
-        uniqueNums.add(randomNum);
-    }
-    return Array.from(uniqueNums);
-};
