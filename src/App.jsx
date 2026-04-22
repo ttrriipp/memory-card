@@ -11,14 +11,33 @@ function App() {
     const [bestScore, setBestScore] = useState(0);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-    const randomPokemonIds = generateUniqueNumbers(12, 1, 69);
+
+    const randomPokemonIds = generateUniqueNumbers(12, 1, 1025);
 
     function increaseScore() {
         setCurrentScore(currentScore + 1);
     }
-    const handleClick = () => {
+
+    const handleClick = (e) => {
+        const cardName = e.target.closest('div').querySelector('img').alt;
+
+        if (clickedList.includes(cardName)) {
+            reset();
+            return;
+        }
+
+        setClickedList([...clickedList, cardName]);
         increaseScore();
         setPokemonList(shuffleArray(pokemonList));
+    }
+
+    function reset() {
+        setPokemonList(shuffleArray(pokemonList));
+        if (currentScore > bestScore) {
+            setBestScore(currentScore);
+        }
+        setCurrentScore(0);
+        setClickedList([]);
     }
 
     useEffect(() => {
@@ -48,6 +67,11 @@ function App() {
         }
 
         fetchPromises();
+
+        return () => {
+            ignore = true;
+        }
+
     }, []);
 
     return (
@@ -59,5 +83,6 @@ function App() {
         </>
     )
 }
+
 
 export default App
